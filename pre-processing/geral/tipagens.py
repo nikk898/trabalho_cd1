@@ -8,31 +8,20 @@ from pathlib import Path
 
 import pandas as pd
 
-# ---------------------------------------------------------------------------
-# 1. Classificação dos atributos
-# ---------------------------------------------------------------------------
-# Nominais: códigos sem ordem. As qualificações dos pais ficam como nominais
-# por enquanto: os códigos originais não seguem a ordem de escolaridade
-# (o 34, "desconhecido", fica no meio). Elas só viram ordinais depois do
-# agrupamento da seção 2, quando forem recodificadas para 0, 1, 2...
 NOMINAIS = [
     "Marital status", "Application mode", "Course", "Previous qualification",
     "Nacionality", "Mother's qualification", "Father's qualification",
     "Mother's occupation", "Father's occupation",
 ]
 
-# Ordinais: a ordem tem significado (0 = primeira opção ... 9 = última),
-# então o atributo continua numérico.
 ORDINAIS = ["Application order"]
 
-# Binários: 0/1, já prontos para qualquer algoritmo.
 BINARIOS = [
     "Daytime/evening attendance", "Displaced", "Educational special needs",
     "Debtor", "Tuition fees up to date", "Gender", "Scholarship holder",
     "International",
 ]
 
-# Numéricos discretos (contagens e idade) e contínuos (notas e macroeconomia).
 NUMERICOS_DISCRETOS = ["Age at enrollment"]
 NUMERICOS_CONTINUOS = [
     "Previous qualification (grade)", "Admission grade",
@@ -48,9 +37,6 @@ CLASSE = "Target"
 ORDEM_CLASSE = ["Dropout", "Enrolled", "Graduate"]
 
 
-# ---------------------------------------------------------------------------
-# 2. Carga dos dados
-# ---------------------------------------------------------------------------
 def load_data():
     # Ajuste o número de .parent conforme a pasta onde está o script.
     base = Path(__file__).resolve().parents[2]
@@ -73,9 +59,6 @@ def checar_classificacao(df):
             f"sem tipo: {faltando}; inexistentes no CSV: {inexistentes}")
 
 
-# ---------------------------------------------------------------------------
-# 3. Conversão
-# ---------------------------------------------------------------------------
 def definir_tipos(df):
     """Retorna uma cópia do DataFrame com os tipos corretos."""
     checar_classificacao(df)

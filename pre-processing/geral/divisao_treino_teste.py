@@ -18,20 +18,12 @@ from agregacao import agrupar_categorias
 from tipagens import CLASSE, definir_tipos, load_data
 from valores_impossiveis import remover_impossiveis
 
-# ---------------------------------------------------------------------------
-# Convenções compartilhadas pelo grupo
-# ---------------------------------------------------------------------------
 RANDOM_STATE = 42
 TAMANHO_TESTE = 0.20
 SCORING = "f1_macro"
 
-# Validação cruzada para escolher hiperparâmetros, sempre dentro do treino.
 CV = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
 
-
-# ---------------------------------------------------------------------------
-# Base pronta e divisão
-# ---------------------------------------------------------------------------
 def carregar_base():
     """Base inteira depois da etapa geral e do agrupamento.
     Nenhum desses passos aprende parâmetros dos dados, então podem vir

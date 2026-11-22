@@ -15,9 +15,6 @@ import pandas as pd
 from tipagens import definir_tipos, load_data
 
 
-# ---------------------------------------------------------------------------
-# 1. Funções auxiliares
-# ---------------------------------------------------------------------------
 def inverter(grupos):
     """{"Grupo": [códigos]} -> {código: "Grupo"}, recusando códigos repetidos."""
     mapa = {}
@@ -41,12 +38,6 @@ def aplicar_mapa(serie, mapa):
     return resultado
 
 
-# ---------------------------------------------------------------------------
-# 2. Regras de agrupamento
-# ---------------------------------------------------------------------------
-# Ocupações: códigos abaixo de 100 ficam como estão; os de três dígitos vão
-# para o grande grupo indicado pelo dígito das dezenas (121 -> 2), com
-# exceção de 101 a 103, que são as Forças Armadas (grupo 10).
 NOMES_OCUPACAO = {
     0: "Estudante",
     1: "Dirigentes e gerentes",
@@ -78,10 +69,6 @@ OCUPACOES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 90, 99,
              171, 172, 173, 174, 175, 181, 182, 183, 191, 192, 193, 194, 195]
 MAPA_OCUPACAO = {c: NOMES_OCUPACAO[grupo_ocupacao(c)] for c in OCUPACOES}
 
-# Qualificações dos pais: 4 níveis ordenados + "Desconhecido" (34).
-# Códigos ambíguos (decisão do grupo):
-#   18, 27, 31 -> Básico (cursos do antigo sistema, equivalentes ao 9º ano)
-#   22, 33     -> Secundário/técnico (cursos técnicos de nível secundário)
 MAPA_QUALIFICACAO = inverter({
     "Sem escolaridade": [35, 36],
     "Básico": [11, 18, 19, 26, 27, 29, 30, 31, 37, 38],
@@ -94,7 +81,6 @@ NIVEIS_QUALIFICACAO = {
     "Básico": 1,
     "Secundário/técnico": 2,
     "Superior": 3,
-    # "Desconhecido" fica sem nível (NaN) e ganha um indicador próprio.
 }
 
 MAPA_APPLICATION_MODE = inverter({
@@ -118,8 +104,6 @@ MAPA_PREVIOUS_QUALIFICATION = inverter({
     "Superior": [2, 3, 4, 5, 6, 40, 43],
 })
 
-# Estado civil: viúvo (4 alunos), separado (6) e divorciado (91) são raros
-# e semelhantes entre si; casado e união estável também.
 MAPA_ESTADO_CIVIL = inverter({
     "Solteiro": [1],
     "Casado ou união estável": [2, 5],
@@ -136,15 +120,11 @@ AGRUPAMENTOS_NOMINAIS = {
 }
 QUALIFICACOES_PAIS = ["Mother's qualification", "Father's qualification"]
 
-# Listas finais, para uso no ColumnTransformer de cada algoritmo.
 NOMINAIS_AGRUPADOS = list(AGRUPAMENTOS_NOMINAIS) + ["Course"]
 ORDINAIS_AGRUPADOS = QUALIFICACOES_PAIS          # 0 a 3, NaN = desconhecido
 INDICADORES_DESCONHECIDO = [f"{c} unknown" for c in QUALIFICACOES_PAIS]
 
 
-# ---------------------------------------------------------------------------
-# 3. Aplicação
-# ---------------------------------------------------------------------------
 def agrupar_categorias(df):
     """Recebe o DataFrame já tipado (definir_tipos) e devolve uma cópia
     com as categorias agrupadas."""
@@ -153,13 +133,9 @@ def agrupar_categorias(df):
     for col, mapa in AGRUPAMENTOS_NOMINAIS.items():
         df[col] = aplicar_mapa(df[col], mapa).astype("category")
 
-    # Course e Application order ficam como estão.
-
     for col in QUALIFICACOES_PAIS:
         grupo = aplicar_mapa(df[col], MAPA_QUALIFICACAO)
         df[f"{col} unknown"] = (grupo == "Desconhecido").astype("int64")
-        # NaN onde é desconhecido: a imputação fica dentro do pipeline de
-        # cada algoritmo, ajustada só no treino.
         df[col] = grupo.map(NIVEIS_QUALIFICACAO).astype("float64")
 
     return df
