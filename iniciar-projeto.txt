@@ -1,3 +1,4 @@
 python -m venv trabalho_cd1
 source trabalho_cd1/bin/activate
 pip install pandas
+pip install -U scikit-learn
