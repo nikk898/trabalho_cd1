@@ -6,7 +6,7 @@ from sklearn.preprocessing import OneHotEncoder
 
 sys.path.append(str(Path(__file__).resolve().parent.parent / "geral"))
 
-from agrupamento_categorias import NOMINAIS_AGRUPADOS
+from agregacao import NOMINAIS_AGRUPADOS
 from divisao_treino_teste import carregar_treino_teste
 
 
