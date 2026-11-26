@@ -1,0 +1,43 @@
+Padronização z-score (média e desvio calculados só no treino):
+  Atributos padronizados: 21
+  Mantidos em 0/1 (binários e indicadores): 10
+  Nominais (vão para o one-hot): 7
+
+Estatísticas do treino ANTES:
+                                                  média  desvio    mín      máx
+Application order                                 1.727   1.307   0.00    9.000
+Age at enrollment                                23.250   7.604  17.00   70.000
+Previous qualification (grade)                  132.685  13.200  95.00  190.000
+Admission grade                                 126.877  14.529  95.00  190.000
+Curricular units 1st sem (credited)               0.717   2.379   0.00   20.000
+Curricular units 1st sem (enrolled)               6.265   2.494   0.00   26.000
+Curricular units 1st sem (evaluations)            8.291   4.187   0.00   45.000
+Curricular units 1st sem (approved)               4.702   3.095   0.00   26.000
+Curricular units 1st sem (grade)                 10.623   4.871   0.00   18.875
+Curricular units 1st sem (without evaluations)    0.140   0.663   0.00   12.000
+Curricular units 2nd sem (credited)               0.545   1.923   0.00   19.000
+Curricular units 2nd sem (enrolled)               6.227   2.219   0.00   23.000
+Curricular units 2nd sem (evaluations)            8.038   3.968   0.00   33.000
+Curricular units 2nd sem (approved)               4.434   3.028   0.00   20.000
+Curricular units 2nd sem (grade)                 10.205   5.235   0.00   18.571
+Curricular units 2nd sem (without evaluations)    0.139   0.712   0.00   12.000
+Unemployment rate                                11.580   2.660   7.60   16.200
+Inflation rate                                    1.222   1.380  -0.80    3.700
+GDP                                               0.019   2.271  -4.06    3.510
+Mother's qualification                            1.553   0.723   0.00    3.000
+Father's qualification                            1.425   0.666   0.00    3.000
+
+Treino DEPOIS: média máx |x| = 0.000, desvio de 1.000 a 1.000
+Teste DEPOIS (com média e desvio do treino): média de -0.037 a 0.077, desvio de 0.946 a 1.261
+  (não é exatamente 0 e 1 no teste, porque ele não foi usado no ajuste)
+
+Peso de cada atributo na distância (3 maiores):
+  ANTES:
+    Admission grade: 36.1%
+    Previous qualification (grade): 29.8%
+    Age at enrollment: 9.9%
+  DEPOIS: todos com 4.8%
+
+KNN (k=5) com one-hot, validação cruzada de 5 folds no treino:
+  Sem z-score: F1 macro = 0.5829 (desvio 0.0184)
+  Com z-score: F1 macro = 0.6149 (desvio 0.0152)
