@@ -45,11 +45,11 @@ def padronizar_zscore(X_treino, X_teste=None, colunas=None, log1p_contagens=Fals
 
     tr[colunas] = tr[colunas].astype("float64")
     scaler = StandardScaler()
-    antes = tr[colunas].agg(["mean", "std"]).T            # estatísticas originais
-    tr[colunas] = scaler.fit_transform(tr[colunas])      # fit SÓ no treino
+    antes = tr[colunas].agg(["mean", "std"]).T
+    tr[colunas] = scaler.fit_transform(tr[colunas])
     if te is not None:
         te[colunas] = te[colunas].astype("float64")
-        te[colunas] = scaler.transform(te[colunas])      # só transform no teste
+        te[colunas] = scaler.transform(te[colunas])
 
     if verbose:
         print("Padronização z-score (média e desvio calculados só no treino):")
@@ -87,5 +87,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "geral"))
     from divisao_treino_teste import carregar_treino_teste
 
-    X_train, _, _, _ = carregar_treino_teste()
-    tr, te, scaler = padronizar_zscore(X_train)
+    X_treino, _, y_treino, _ = carregar_treino_teste()
+
+    X_treino_z, _, scaler = padronizar_zscore(X_treino)
+    print(X_treino_z[colunas_para_padronizar(X_treino)].agg(["mean", "std"]).round(3))
