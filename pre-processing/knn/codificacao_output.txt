@@ -1,0 +1,19 @@
+Atributos antes: 38
+  Nominais codificados: 7 -> 59 colunas one-hot
+    Marital status: 3
+    Application mode: 7
+    Previous qualification: 4
+    Nacionality: 2
+    Mother's occupation: 13
+    Father's occupation: 13
+    Course: 17
+  Numéricos padronizados: 21
+  Binários mantidos em 0/1: 10
+Atributos depois: 90
+
+Treino: (3539, 90)
+Teste: (885, 90)
+
+KNN (k=5), validação cruzada de 5 folds no treino:
+  Nominais como código numérico: F1 macro = 0.5859 (desvio 0.0154)
+  Nominais com one-hot: F1 macro = 0.6149 (desvio 0.0152)
