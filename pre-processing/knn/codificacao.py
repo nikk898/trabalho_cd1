@@ -10,9 +10,10 @@ from comum import (BINARIOS_KNN, CV, NOMINAIS, NUMERICOS, SCORING,
                    carregar_treino_teste)
 
 
-def criar_preprocessador(remover=(), extras=()):
+def criar_preprocessador(remover=(), extras=(), extras_numericos=()):
     remover = list(remover)
-    numericos = [c for c in NUMERICOS if c not in remover]
+    numericos = [c for c in NUMERICOS + list(extras_numericos)
+                 if c not in remover]
     binarios = [c for c in BINARIOS_KNN + list(extras) if c not in remover]
     nominais = [c for c in NOMINAIS if c not in remover]
     return ColumnTransformer([
