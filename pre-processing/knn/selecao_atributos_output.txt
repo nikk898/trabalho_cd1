@@ -1,0 +1,42 @@
+Colunas depois das etapas anteriores: 94
+
+15 atributos com maior informação mútua com a classe (treino):
+                                                info_mutua  F (ANOVA)
+Taxa de aprovacao 2nd sem                            0.349   1705.343
+Curricular units 2nd sem (approved)                  0.326   1092.906
+Taxa de aprovacao 1st sem                            0.271   1135.223
+Curricular units 2nd sem (grade)                     0.239    210.841
+Curricular units 1st sem (approved)                  0.232    660.288
+Curricular units 1st sem (grade)                     0.194    195.729
+Curricular units 2nd sem (grade) sem aprovacao       0.147    764.228
+Tuition fees up to date                              0.111    406.063
+Variacao da nota                                     0.105     96.033
+Curricular units 2nd sem (evaluations)               0.094     68.777
+Curricular units 1st sem (grade) sem aprovacao       0.090    445.653
+Curricular units 1st sem (evaluations)               0.077     34.588
+Variacao de aprovadas                                0.052     70.145
+Age at enrollment                                    0.049    129.732
+Curricular units 2nd sem (enrolled)                  0.048     51.623
+
+KNN (k=5) com os top-k atributos, validação cruzada de 5 folds
+(a seleção é refeita dentro de cada fold, só com o treino do fold):
+  Critério: info_mutua
+    k = 10: F1 macro = 0.6199 (desvio 0.0308)
+    k = 15: F1 macro = 0.6359 (desvio 0.0203)
+    k = 20: F1 macro = 0.6381 (desvio 0.0123)
+    k = 30: F1 macro = 0.6363 (desvio 0.0133)
+    k = 45: F1 macro = 0.6355 (desvio 0.0199)
+    k = 60: F1 macro = 0.6460 (desvio 0.0164)
+    k = all: F1 macro = 0.6338 (desvio 0.0324)
+  Critério: f_anova
+    k = 10: F1 macro = 0.6446 (desvio 0.0164)
+    k = 15: F1 macro = 0.6519 (desvio 0.0186)
+    k = 20: F1 macro = 0.6558 (desvio 0.0149)
+    k = 30: F1 macro = 0.6492 (desvio 0.0170)
+    k = 45: F1 macro = 0.6518 (desvio 0.0201)
+    k = 60: F1 macro = 0.6357 (desvio 0.0088)
+    k = all: F1 macro = 0.6338 (desvio 0.0324)
+
+PCA nos 25 numéricos padronizados (binários e one-hot mantidos):
+  90% da variância (14 componentes): F1 macro = 0.6306 (desvio 0.0218)
+  95% da variância (17 componentes): F1 macro = 0.6324 (desvio 0.0298)
