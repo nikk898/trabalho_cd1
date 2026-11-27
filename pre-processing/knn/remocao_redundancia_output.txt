@@ -14,6 +14,11 @@ Pares com |Pearson| > 0.7 (treino):
   Curricular units 2nd sem (enrolled) x Curricular units 2nd sem (approved): 0.71
   Curricular units 1st sem (approved) x Curricular units 1st sem (grade): 0.70
 
-Mother's x Father's occupation (V de Cramér, nominais agrupados): 0.45
+Mother's x Father's occupation (V de CramÃ©r, nominais agrupados): 0.45
 
-KNN (k=5), validação cruzada de 5 folds no treino:
+KNN (k=5), validaÃ§Ã£o cruzada de 5 folds no treino:
+  Todos os atributos (92 colunas): F1 macro = 0.6156 (desvio 0.0279)
+  Sem Nacionality (90 colunas): F1 macro = 0.6167 (desvio 0.0288)
+  Sem Nacionality e Father's occupation (77 colunas): F1 macro = 0.6138 (desvio 0.0219)
+  Acima + 1Âº semestre trocado por derivados (76 colunas): F1 macro = 0.6268 (desvio 0.0250)
+  Todos + derivados (sem remover nada) (96 colunas): F1 macro = 0.6331 (desvio 0.0344)
