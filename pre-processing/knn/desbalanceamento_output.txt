@@ -1,0 +1,35 @@
+Distribuição das classes no treino:
+  Dropout: 1137 (32.1%)
+  Enrolled: 635 (17.9%)
+  Graduate: 1767 (49.9%)
+
+Por fold de treino (4/5 do treino), cada classe fica com cerca de:
+  subamostragem: 508 alunos
+  sobreamostragem e SMOTENC: 1413 alunos
+
+KNN (k=5, top 20 atributos), validação cruzada de 5 folds:
+  Sem tratamento (weights='uniform'):
+    F1 macro: 0.6558 (desvio 0.0149)
+    Recall Dropout: 0.7221 (desvio 0.0189)
+    Recall Enrolled: 0.3370 (desvio 0.0343)
+    Recall Graduate: 0.8919 (desvio 0.0120)
+  weights='distance':
+    F1 macro: 0.6560 (desvio 0.0075)
+    Recall Dropout: 0.6957 (desvio 0.0171)
+    Recall Enrolled: 0.3465 (desvio 0.0239)
+    Recall Graduate: 0.9032 (desvio 0.0149)
+  Subamostragem + distance:
+    F1 macro: 0.6488 (desvio 0.0109)
+    Recall Dropout: 0.6147 (desvio 0.0238)
+    Recall Enrolled: 0.5890 (desvio 0.0296)
+    Recall Graduate: 0.7691 (desvio 0.0168)
+  Sobreamostragem + distance:
+    F1 macro: 0.6222 (desvio 0.0154)
+    Recall Dropout: 0.6270 (desvio 0.0523)
+    Recall Enrolled: 0.4976 (desvio 0.0195)
+    Recall Graduate: 0.7572 (desvio 0.0106)
+  SMOTENC + distance:
+    F1 macro: 0.6469 (desvio 0.0079)
+    Recall Dropout: 0.6508 (desvio 0.0320)
+    Recall Enrolled: 0.5370 (desvio 0.0320)
+    Recall Graduate: 0.7714 (desvio 0.0236)
