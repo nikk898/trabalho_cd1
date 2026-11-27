@@ -1,0 +1,29 @@
+Winsorização da idade (teto no percentil 99 do treino):
+  Teto: 50 anos
+  Treino: 35 alunos acima do teto (máx 70)
+  Teste: 8 alunos acima do teto (máx 60)
+
+log1p nas contagens assimétricas (assimetria antes -> depois):
+  Curricular units 1st sem (credited): 4.20 -> 2.76
+  Curricular units 1st sem (without evaluations): 7.60 -> 4.40
+  Curricular units 2nd sem (credited): 4.68 -> 2.99
+  Curricular units 2nd sem (without evaluations): 7.69 -> 4.79
+
+Nota semestral igual a 0 (treino):
+  1st: 582 alunos com nota 0
+    com approved = 0: 582
+    com evaluations = 0: 285
+    com enrolled = 0: 148
+    classe: Dropout 79.0%, Graduate 11.2%, Enrolled 9.8%
+  2nd: 705 alunos com nota 0
+    com approved = 0: 705
+    com evaluations = 0: 329
+    com enrolled = 0: 148
+    classe: Dropout 83.4%, Graduate 9.1%, Enrolled 7.5%
+
+KNN (k=5), validação cruzada de 5 folds no treino:
+  Sem transformação: F1 macro = 0.6149 (desvio 0.0152)
+  Só log1p: F1 macro = 0.6104 (desvio 0.0206)
+  Só winsorização: F1 macro = 0.6144 (desvio 0.0131)
+  Só indicador sem aprovação: F1 macro = 0.6176 (desvio 0.0210)
+  Todas: F1 macro = 0.6156 (desvio 0.0279)
