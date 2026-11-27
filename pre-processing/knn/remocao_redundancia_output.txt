@@ -1,0 +1,19 @@
+Pares com |Pearson| > 0.7 (treino):
+  International x Nacionality: 1.00
+  Curricular units 1st sem (credited) x Curricular units 2nd sem (credited): 0.95
+  Curricular units 1st sem (enrolled) x Curricular units 2nd sem (enrolled): 0.94
+  Curricular units 1st sem (approved) x Curricular units 2nd sem (approved): 0.91
+  Curricular units 1st sem (grade) x Curricular units 2nd sem (grade): 0.84
+  Mother's qualification unknown x Father's qualification unknown: 0.83
+  Curricular units 1st sem (evaluations) x Curricular units 2nd sem (evaluations): 0.78
+  Curricular units 1st sem (credited) x Curricular units 1st sem (enrolled): 0.77
+  Curricular units 1st sem (enrolled) x Curricular units 1st sem (approved): 0.77
+  Curricular units 2nd sem (approved) x Curricular units 2nd sem (grade): 0.76
+  Curricular units 1st sem (enrolled) x Curricular units 2nd sem (credited): 0.75
+  Curricular units 1st sem (approved) x Curricular units 2nd sem (enrolled): 0.74
+  Curricular units 2nd sem (enrolled) x Curricular units 2nd sem (approved): 0.71
+  Curricular units 1st sem (approved) x Curricular units 1st sem (grade): 0.70
+
+Mother's x Father's occupation (V de Cramér, nominais agrupados): 0.45
+
+KNN (k=5), validação cruzada de 5 folds no treino:
