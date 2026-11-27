@@ -1,0 +1,34 @@
+Testando 360 combinações x 5 folds = 1800 treinos...
+
+Melhores hiperparâmetros:
+  n_vizinhos: 31
+  pesos: distance
+  metrica: manhattan
+  k_atributos: 20
+  amostragem: smotenc
+  transformacoes: False
+Validação cruzada (5 folds):
+  F1 macro: 0.6901 (desvio 0.0163)
+  Recall Dropout: 0.6499 (desvio 0.0178)
+  Recall Enrolled: 0.6047 (desvio 0.0553)
+  Recall Graduate: 0.8336 (desvio 0.0194)
+
+10 melhores combinações:
+ vizinhos    pesos   métrica  atributos    amostragem transf.  F1 macro  desvio  Recall Enrolled
+       31 distance manhattan         20       smotenc     não    0.6901  0.0163           0.6047
+       21  uniform manhattan         15 subamostragem     não    0.6900  0.0137           0.6520
+       25 distance manhattan         30       smotenc     sim    0.6892  0.0159           0.6142
+       25 distance manhattan         30       smotenc     não    0.6890  0.0126           0.5858
+       15 distance manhattan         30       smotenc     não    0.6888  0.0110           0.5654
+       25  uniform manhattan         15 subamostragem     não    0.6881  0.0159           0.6504
+       15  uniform manhattan         30       nenhuma     não    0.6880  0.0186           0.3717
+       25 distance manhattan         15       smotenc     não    0.6880  0.0117           0.5654
+       31  uniform manhattan         30       smotenc     não    0.6878  0.0150           0.5969
+       31  uniform manhattan         15 subamostragem     não    0.6877  0.0131           0.6457
+
+Melhor F1 macro por tipo de amostragem:
+  smotenc: F1 macro = 0.6901, Recall Enrolled = 0.6047 (vizinhos=31, pesos=distance, métrica=manhattan, atributos=20)
+  subamostragem: F1 macro = 0.6900, Recall Enrolled = 0.6520 (vizinhos=21, pesos=uniform, métrica=manhattan, atributos=15)
+  nenhuma: F1 macro = 0.6880, Recall Enrolled = 0.3717 (vizinhos=15, pesos=uniform, métrica=manhattan, atributos=30)
+
+Salvo em melhores_hiperparametros.json

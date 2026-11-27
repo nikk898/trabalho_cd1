@@ -1,0 +1,8 @@
+{
+  "n_vizinhos": 31,
+  "pesos": "distance",
+  "metrica": "manhattan",
+  "k_atributos": 20,
+  "amostragem": "smotenc",
+  "transformacoes": false
+}
