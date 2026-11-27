@@ -25,7 +25,7 @@ class Transformacao(BaseEstimator, TransformerMixin):
         self.percentil = percentil
 
     def fit(self, X, y=None):
-        self.teto_idade_ = X[IDADE].quantile(self.percentil)  # só no treino
+        self.teto_idade_ = X[IDADE].quantile(self.percentil) 
         return self
 
     def transform(self, X):
@@ -38,11 +38,11 @@ class Transformacao(BaseEstimator, TransformerMixin):
             zero = X[nota] == 0
             X[indicador] = zero.astype("int64")
             if self.sem_aprovacao:
-                X.loc[zero, nota] = np.nan  # vira a média do treino
+                X.loc[zero, nota] = np.nan 
         return X
 
 
-def criar_pipeline_transformado(remover=(), **opcoes):
+def criar_pipeline_transformado(remover=(), extras_numericos=(), **opcoes):
     t = Transformacao(**opcoes)
     remover = list(remover)
     if not t.sem_aprovacao:
@@ -50,7 +50,8 @@ def criar_pipeline_transformado(remover=(), **opcoes):
     return Pipeline([
         ("transformacao", t),
         ("prep", criar_preprocessador(remover=remover,
-                                      extras=INDICADORES_SEM_APROVACAO)),
+                                      extras=INDICADORES_SEM_APROVACAO,
+                                      extras_numericos=extras_numericos)),
     ])
 
 
