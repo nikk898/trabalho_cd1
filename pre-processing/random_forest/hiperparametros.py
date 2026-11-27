@@ -1,4 +1,5 @@
 import sys
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -80,3 +81,8 @@ if __name__ == "__main__":
     print("\n5 melhores combinações:")
     print(tabela_resultados(busca).to_string(index=False,
                                              float_format="%.4f"))
+
+    ARQUIVO_RESULTADO.write_text(json.dumps(
+        {"hiperparametros": melhores, "f1_macro_cv": float(busca.best_score_)},
+        indent=2, ensure_ascii=False))
+    print(f"\nResultado salvo em {ARQUIVO_RESULTADO.name}")
