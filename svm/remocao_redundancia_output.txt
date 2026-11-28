@@ -1,6 +1,0 @@
-SVM (kernel='rbf', C=1.0), validação cruzada de 5 folds no treino:
-  Todos os atributos (92 colunas): F1 macro = 0.6771 (desvio 0.0239)
-  Sem Nacionalidade (90 colunas): F1 macro = 0.6772 (desvio 0.0240)
-  Sem Nacionalidade e Profissão do pai (77 colunas): F1 macro = 0.6759 (desvio 0.0244)
-  Acima + 1º semestre trocado por derivados (76 colunas): F1 macro = 0.6868 (desvio 0.0230)
-  Todos + derivados (sem remover nada) (96 colunas): F1 macro = 0.6846 (desvio 0.0259)
