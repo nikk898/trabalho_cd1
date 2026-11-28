@@ -1,0 +1,27 @@
+Testando 120 combinações x 5 folds = 600 treinos...
+Melhores hiperparâmetros:
+  kernel: linear
+  C: 1.0
+  gamma: scale
+  class_weight: balanced
+  k_atributos: all
+Validação cruzada (5 folds):
+  F1 macro: 0.7127 (desvio 0.0203)
+  Recall Dropout: 0.7317 (desvio 0.0215)
+  Recall Enrolled: 0.6205 (desvio 0.0701)
+  Recall Graduate: 0.8132 (desvio 0.0233)
+
+10 melhores combinações:
+kernel        C  gamma class_weight atributos  F1 macro  desvio  Recall Enrolled
+linear   1.0000      -     balanced       all    0.7127  0.0203           0.6205
+   rbf  10.0000 0.0010     balanced       all    0.7108  0.0172           0.6394
+linear   0.1000      -     balanced       all    0.7094  0.0178           0.6236
+linear 100.0000      -     balanced       all    0.7090  0.0226           0.6268
+   rbf 100.0000 0.0010     balanced        45    0.7085  0.0198           0.6378
+   rbf  10.0000 0.0100     balanced       all    0.7079  0.0158           0.5843
+   rbf 100.0000 0.0010     balanced       all    0.7078  0.0172           0.6094
+   rbf  10.0000 0.0100         None       all    0.7068  0.0211           0.4079
+linear   1.0000      -     balanced        45    0.7066  0.0188           0.6425
+linear  10.0000      -     balanced       all    0.7054  0.0209           0.6157
+
+Salvo em melhores_hiperparametros.json
