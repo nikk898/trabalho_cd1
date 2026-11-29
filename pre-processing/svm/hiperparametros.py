@@ -1,4 +1,3 @@
-#tem um erro em hiperparametros
 import json
 from pathlib import Path
 
@@ -85,4 +84,3 @@ if __name__ == "__main__":
     print(f"\nSalvo em {ARQUIVO_RESULTADO.name}")
 
 
-#tem um erro em hiperparametros
