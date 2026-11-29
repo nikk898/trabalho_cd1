@@ -131,3 +131,11 @@ if __name__ == "__main__":
 
     joblib.dump(modelos[escolhida], ARQUIVO_MODELO)
     print(f"Modelo salvo em {ARQUIVO_MODELO.name}")
+
+
+    pasta = Path(__file__).resolve().parent
+    comparacao.to_csv(pasta / "comparacao_configuracoes.csv", encoding="utf-8")
+    pd.DataFrame({"real": pd.Series(y_test).to_numpy(),
+                      "previsto": modelos[escolhida].predict(X_test)}
+                     ).to_csv(pasta / "predicoes_teste.csv", index=False,
+                              encoding="utf-8")
