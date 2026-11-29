@@ -1,19 +1,3 @@
-"""
-Avaliação final do Random Forest.
-
-Compara duas configurações de hiperparâmetros:
-  - Padrão: 300 árvores e os demais parâmetros no padrão do scikit-learn.
-  - Melhor da grade: a combinação escolhida pelo GridSearchCV
-    (melhores_hiperparametros.json, gerado por hiperparametros.py).
-
-Cada configuração é treinada UMA vez com todo o conjunto de treino e avaliada
-UMA vez no conjunto de teste, que o modelo nunca viu. A configuração final
-(a que será salva e usada na etapa de importância dos atributos) é escolhida
-pelo F1 macro da VALIDAÇÃO CRUZADA, nunca pelo desempenho no teste, para o
-teste não influenciar nenhuma decisão.
-
-O modelo escolhido é salvo em modelo_final.joblib.
-"""
 import json
 import sys
 from pathlib import Path
@@ -25,13 +9,13 @@ from sklearn.metrics import (accuracy_score, classification_report,
 from sklearn.model_selection import cross_val_score
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path.append(str(RAIZ / "pre-processing" / "geral"))  # noqa: E402
-sys.path.append(str(RAIZ / "pre-processing" / "random_forest"))  # noqa: E402
+sys.path.append(str(RAIZ / "pre-processing" / "geral"))
+sys.path.append(str(RAIZ / "pre-processing" / "random_forest"))
 
-from divisao_treino_teste import CV, SCORING, carregar_treino_teste  # noqa: E402
-from tipagens import ORDEM_CLASSE  # noqa: E402
+from divisao_treino_teste import CV, SCORING, carregar_treino_teste
+from tipagens import ORDEM_CLASSE
 
-from hiperparametros import (ARQUIVO_RESULTADO,  # noqa: E402
+from hiperparametros import (ARQUIVO_RESULTADO,
                              criar_pipeline)
 
 ARQUIVO_MODELO = Path(__file__).resolve().parent / "modelo_final.joblib"
@@ -53,7 +37,6 @@ def carregar_hiperparametros():
 
 
 def metricas_por_classe(y_real, y_pred):
-    """Precisão, recall e F1 de cada classe, em português."""
     relatorio = classification_report(y_real, y_pred, labels=ORDEM_CLASSE,
                                       output_dict=True, zero_division=0)
     tabela = pd.DataFrame(relatorio).T.loc[ORDEM_CLASSE]
@@ -66,7 +49,6 @@ def metricas_por_classe(y_real, y_pred):
 
 
 def matriz_confusao(y_real, y_pred):
-    """Linhas: classe real. Colunas: classe prevista."""
     matriz = confusion_matrix(y_real, y_pred, labels=ORDEM_CLASSE)
     return pd.DataFrame(matriz,
                         index=[f"Real {c}" for c in ORDEM_CLASSE],
@@ -75,17 +57,13 @@ def matriz_confusao(y_real, y_pred):
 
 def avaliar_configuracao(nome, hiperparametros, X_train, X_test,
                          y_train, y_test):
-    """Validação cruzada no treino + treino definitivo + avaliação no teste."""
-    # Validação cruzada (só treino): base para escolher a configuração.
     notas = cross_val_score(criar_pipeline(**hiperparametros), X_train,
                             y_train, cv=CV, scoring=SCORING, n_jobs=-1)
 
-    # Treino definitivo: todo o conjunto de treino, uma vez.
     modelo = criar_pipeline(**hiperparametros)
     modelo.set_params(modelo__n_jobs=-1)
     modelo.fit(X_train, y_train)
 
-    # Avaliação: previsão no teste, comparada com o gabarito (y_test).
     y_pred = modelo.predict(X_test)
 
     print(f"\n{'=' * 60}\nConfiguração: {nome}\n{'=' * 60}")
