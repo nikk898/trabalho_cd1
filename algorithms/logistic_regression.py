@@ -7,7 +7,9 @@ import pandas as pd
 from sklearn.metrics import (accuracy_score, classification_report,
                              confusion_matrix, f1_score)
 
-sys.path.append(str(Path(__file__).resolve().parent.parent / "geral"))
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.append(str(RAIZ / "pre-processing" / "geral"))
+sys.path.append(str(RAIZ / "pre-processing" / "logistic_regression"))
 
 from divisao_treino_teste import carregar_treino_teste
 from tipagens import ORDEM_CLASSE
@@ -23,7 +25,7 @@ def carregar_hiperparametros():
         raise FileNotFoundError(
             f"{ARQUIVO_RESULTADO.name} não encontrado. "
             "Rode hiperparametros.py antes.")
-    return json.loads(ARQUIVO_RESULTADO.read_text())
+    return json.loads(ARQUIVO_RESULTADO.read_text(encoding="utf-8"))
 
 
 def metricas_por_classe(y_real, y_pred):

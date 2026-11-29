@@ -1,3 +1,5 @@
+from functools import partial
+
 import pandas as pd
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
@@ -46,9 +48,19 @@ def _para_numerico(X):
     return pd.DataFrame(X).apply(lambda s: pd.to_numeric(s.astype(str))).astype(float)
 
 
+def _selecionar_colunas(X, lista, excluir):
+    """Colunas de `lista` que existem em X e não foram descartadas."""
+    return [c for c in lista if c in X.columns and c not in excluir]
+
+
 def _selecionar(lista, excluir):
-    """Seletor: colunas de `lista` que existem em X e não foram descartadas."""
-    return lambda X: [c for c in lista if c in X.columns and c not in excluir]
+    """Seletor picklável (partial em vez de lambda)."""
+    return partial(_selecionar_colunas, lista=lista, excluir=excluir)
+
+
+def _descartar(X, duplicatas):
+    """Colunas duplicadas a descartar que existem em X."""
+    return [c for c in duplicatas if c in X.columns]
 
 
 def criar_codificador(duplicatas=()):
@@ -60,7 +72,7 @@ def criar_codificador(duplicatas=()):
     ])
     return ColumnTransformer(
         [
-            ("descartar", "drop", lambda X: [c for c in duplicatas if c in X.columns]),
+            ("descartar", "drop", partial(_descartar, duplicatas=duplicatas)),
             ("nominais", OneHotReferenciaMaisFrequente(), _selecionar(NOMINAIS, duplicatas)),
             ("qualificacoes", ordinais, _selecionar(QUALIFICACOES, duplicatas)),
             ("numericas", StandardScaler(), _selecionar(NUMERICAS, duplicatas)),
