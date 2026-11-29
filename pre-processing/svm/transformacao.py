@@ -16,7 +16,7 @@ INDICADORES_SEM_APROVACAO = [f"{n} sem aprovacao" for n in NOTAS]
 
 
 class Transformacao(BaseEstimator, TransformerMixin):
-    def __init__(self, log=True, winsorizar=True, sem_aprovacao=True,
+    def __init__(self, log=False, winsorizar=True, sem_aprovacao=True,
                  percentil=0.99):
         self.log = log
         self.winsorizar = winsorizar
