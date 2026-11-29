@@ -1,16 +1,3 @@
-"""
-Divisão treino/teste da base
-"Predict Students' Dropout and Academic Success" (UCI, id 697).
-
-Ponto de entrada único dos dados para os quatro algoritmos: aplica a etapa
-geral (duplicatas, valores impossíveis, tipos e agrupamento) e divide a base
-em 80% treino e 20% teste, estratificado pela classe e com semente fixa.
-Todos devem importar carregar_treino_teste() em vez de dividir por conta
-própria, para que os modelos sejam avaliados no mesmo conjunto de teste.
-
-Depende de valores_impossiveis.py, tipos_atributos.py e
-agrupamento_categorias.py (mesma pasta).
-"""
 import pandas as pd
 from sklearn.model_selection import StratifiedKFold, train_test_split
 
@@ -25,9 +12,6 @@ SCORING = "f1_macro"
 CV = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
 
 def carregar_base():
-    """Base inteira depois da etapa geral e do agrupamento.
-    Nenhum desses passos aprende parâmetros dos dados, então podem vir
-    antes da divisão sem vazamento."""
     df = load_data()
     df = df.drop_duplicates().reset_index(drop=True)
     df, _ = remover_impossiveis(df)
@@ -37,7 +21,6 @@ def carregar_base():
 
 
 def carregar_treino_teste():
-    """Retorna X_train, X_test, y_train, y_test (80/20, estratificado)."""
     df = carregar_base()
     X = df.drop(columns=CLASSE)
     y = df[CLASSE]
@@ -50,7 +33,6 @@ def carregar_treino_teste():
 
 
 def proporcoes(y_total, y_train, y_test):
-    """Tabela com registros e proporção de cada classe nos três conjuntos."""
     linhas = {}
     for nome, y in (("Base", y_total), ("Treino", y_train), ("Teste", y_test)):
         contagem = y.value_counts().reindex(y_total.cat.categories)

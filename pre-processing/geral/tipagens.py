@@ -1,9 +1,3 @@
-"""
-No data.csv todos os atributos categóricos vêm codificados como inteiros
-(ex.: Course = 9119), mas esses números são só rótulos, sem ordem nem
-magnitude. Este passo declara o tipo correto de cada atributo para que
-nenhuma etapa posterior trate um código como quantidade.
-"""
 from pathlib import Path
 
 import pandas as pd

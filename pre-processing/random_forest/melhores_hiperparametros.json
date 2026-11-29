@@ -1,0 +1,9 @@
+{
+  "hiperparametros": {
+    "max_depth": 20,
+    "max_features": "log2",
+    "min_samples_leaf": 2,
+    "n_estimators": 300
+  },
+  "f1_macro_cv": 0.7250147830161644
+}
