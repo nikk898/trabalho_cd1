@@ -5,21 +5,19 @@ from pathlib import Path
 PASTA_KNN = Path(__file__).resolve().parents[1] / "pre-processing" / "knn"
 sys.path.insert(0, str(PASTA_KNN))
 
-import joblib  # noqa: E402
-import pandas as pd  # noqa: E402
-from sklearn.metrics import (accuracy_score, confusion_matrix, f1_score,  # noqa: E402
+import joblib
+import pandas as pd
+from sklearn.metrics import (accuracy_score, confusion_matrix, f1_score,
                              precision_recall_fscore_support)
-from sklearn.model_selection import cross_val_score  # noqa: E402
+from sklearn.model_selection import cross_val_score
 
-from comum import CV, SCORING, carregar_treino_teste  # noqa: E402
-from desbalanceamento import criar_pipeline  # noqa: E402
-from tipagens import ORDEM_CLASSE  # noqa: E402
+from comum import CV, SCORING, carregar_treino_teste
+from desbalanceamento import criar_pipeline
+from tipagens import ORDEM_CLASSE
 
 ARQUIVO_HIPERPARAMETROS = PASTA_KNN / "melhores_hiperparametros.json"
 ARQUIVO_MODELO = Path(__file__).resolve().parent / "modelo_final.joblib"
 
-# Valores padrão do scikit-learn, com o pré-processamento até a seleção
-# de atributos e sem amostragem (primeira linha de desbalanceamento.py)
 PADRAO = {
     "n_vizinhos": 5,
     "pesos": "uniform",
@@ -115,3 +113,11 @@ if __name__ == "__main__":
     print(f"\nConfiguração escolhida (maior F1 macro na validação cruzada): "
           f"{escolhida}")
     print(f"Modelo salvo em {ARQUIVO_MODELO.name}")
+
+
+    pasta = Path(__file__).resolve().parent
+    comparacao.to_csv(pasta / "comparacao_configuracoes.csv", encoding="utf-8")
+    pd.DataFrame({"real": pd.Series(y_test).to_numpy(),
+                      "previsto": modelos[escolhida].predict(X_test)}
+                     ).to_csv(pasta / "predicoes_teste.csv", index=False,
+                              encoding="utf-8")
