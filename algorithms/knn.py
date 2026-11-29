@@ -1,5 +1,3 @@
-# Avaliação final do KNN no conjunto de teste.
-# Só rodar quando todos os modelos estiverem prontos: o teste é usado uma vez.
 import json
 import sys
 from pathlib import Path
@@ -7,15 +5,29 @@ from pathlib import Path
 PASTA_KNN = Path(__file__).resolve().parents[1] / "pre-processing" / "knn"
 sys.path.insert(0, str(PASTA_KNN))
 
+import joblib  # noqa: E402
 import pandas as pd  # noqa: E402
-from sklearn.metrics import (accuracy_score, classification_report,  # noqa: E402
-                             confusion_matrix, f1_score)
+from sklearn.metrics import (accuracy_score, confusion_matrix, f1_score,  # noqa: E402
+                             precision_recall_fscore_support)
+from sklearn.model_selection import cross_val_score  # noqa: E402
 
-from comum import carregar_treino_teste  # noqa: E402
+from comum import CV, SCORING, carregar_treino_teste  # noqa: E402
 from desbalanceamento import criar_pipeline  # noqa: E402
 from tipagens import ORDEM_CLASSE  # noqa: E402
 
 ARQUIVO_HIPERPARAMETROS = PASTA_KNN / "melhores_hiperparametros.json"
+ARQUIVO_MODELO = Path(__file__).resolve().parent / "modelo_final.joblib"
+
+# Valores padrão do scikit-learn, com o pré-processamento até a seleção
+# de atributos e sem amostragem (primeira linha de desbalanceamento.py)
+PADRAO = {
+    "n_vizinhos": 5,
+    "pesos": "uniform",
+    "metrica": "euclidean",
+    "k_atributos": 20,
+    "amostragem": "nenhuma",
+    "transformacoes": True,
+}
 
 
 def criar_modelo(h):
@@ -32,29 +44,74 @@ def criar_modelo(h):
     return modelo
 
 
-if __name__ == "__main__":
-    X_train, X_test, y_train, y_test = carregar_treino_teste()
-    h = json.loads(ARQUIVO_HIPERPARAMETROS.read_text(encoding="utf-8"))
+def avaliar(nome, h, X_train, X_test, y_train, y_test):
+    print("=" * 60)
+    print(f"Configuração: {nome}")
+    print("=" * 60)
+    print("Hiperparâmetros usados:")
+    for chave, valor in h.items():
+        print(f"  {chave}: {valor}")
 
-    print("Hiperparâmetros (de hiperparametros.py):")
-    for nome, valor in h.items():
-        print(f"  {nome}: {valor}")
+    f1_cv = cross_val_score(criar_modelo(h), X_train, y_train, cv=CV,
+                            scoring=SCORING)
 
     modelo = criar_modelo(h)
-    modelo.fit(X_train, y_train)      # ajusta no treino inteiro
-    y_pred = modelo.predict(X_test)   # teste usado só aqui
+    modelo.fit(X_train, y_train)
+    y_pred = modelo.predict(X_test)
 
-    print(f"\nTreino: {len(X_train)} registros | Teste: {len(X_test)} registros")
-    print(f"\nF1 macro (teste): {f1_score(y_test, y_pred, average='macro'):.4f}")
-    print(f"Acurácia (teste): {accuracy_score(y_test, y_pred):.4f}")
+    f1_teste = f1_score(y_test, y_pred, average="macro")
+    acuracia = accuracy_score(y_test, y_pred)
+    print(f"\nF1 macro na validação cruzada: {f1_cv.mean():.4f} "
+          f"(desvio {f1_cv.std():.4f})")
+    print(f"F1 macro no teste: {f1_teste:.4f}")
+    print(f"Acurácia no teste: {acuracia:.4f}")
 
-    print("\nPrecisão, recall e F1 por classe:")
-    print(classification_report(y_test, y_pred, labels=ORDEM_CLASSE,
-                                digits=4))
+    precisao, recall, f1, alunos = precision_recall_fscore_support(
+        y_test, y_pred, labels=ORDEM_CLASSE, zero_division=0)
+    por_classe = pd.DataFrame({"Precisão": precisao, "Recall": recall,
+                               "F1": f1, "Alunos": alunos},
+                              index=ORDEM_CLASSE)
+    print("\nMétricas por classe:")
+    print(por_classe.to_string(float_format="%.4f"))
 
-    matriz = pd.DataFrame(confusion_matrix(y_test, y_pred,
-                                           labels=ORDEM_CLASSE),
-                          index=[f"real {c}" for c in ORDEM_CLASSE],
-                          columns=[f"prev. {c}" for c in ORDEM_CLASSE])
-    print("Matriz de confusão:")
+    matriz = pd.DataFrame(
+        confusion_matrix(y_test, y_pred, labels=ORDEM_CLASSE),
+        index=[f"Real {c}" for c in ORDEM_CLASSE],
+        columns=[f"Prev. {c}" for c in ORDEM_CLASSE])
+    print("\nMatriz de confusão (linhas = real, colunas = previsto):")
     print(matriz.to_string())
+    print()
+
+    resumo = {
+        "F1 macro (CV)": f1_cv.mean(),
+        "Desvio (CV)": f1_cv.std(),
+        "F1 macro (teste)": f1_teste,
+        "Acurácia (teste)": acuracia,
+    }
+    for classe, r in zip(ORDEM_CLASSE, recall):
+        resumo[f"Recall {classe}"] = r
+    return modelo, resumo
+
+
+if __name__ == "__main__":
+    X_train, X_test, y_train, y_test = carregar_treino_teste()
+    melhor = json.loads(ARQUIVO_HIPERPARAMETROS.read_text(encoding="utf-8"))
+
+    configuracoes = {"Padrão": PADRAO, "Melhor da grade": melhor}
+    modelos, resumos = {}, {}
+    for nome, h in configuracoes.items():
+        modelos[nome], resumos[nome] = avaliar(nome, h, X_train, X_test,
+                                               y_train, y_test)
+
+    print("=" * 60)
+    print("Comparação das configurações")
+    print("=" * 60)
+    comparacao = pd.DataFrame(resumos).T
+    comparacao.index.name = "Configuração"
+    print(comparacao.to_string(float_format="%.4f"))
+
+    escolhida = comparacao["F1 macro (CV)"].idxmax()
+    joblib.dump(modelos[escolhida], ARQUIVO_MODELO)
+    print(f"\nConfiguração escolhida (maior F1 macro na validação cruzada): "
+          f"{escolhida}")
+    print(f"Modelo salvo em {ARQUIVO_MODELO.name}")
