@@ -73,7 +73,6 @@ def load_data():
 
 
 def checar_colunas(df):
-    """Falha se alguma coluna esperada não existir (evita checagem silenciosa)."""
     esperadas = set(DOMINIOS) | set(FAIXAS)
     faltando = sorted(esperadas - set(df.columns))
     if faltando:
@@ -81,8 +80,6 @@ def checar_colunas(df):
 
 
 def mascara_impossiveis(df):
-    """Retorna um DataFrame booleano (linhas x atributos checados):
-    True onde o valor é impossível. NaN reais ficam como False."""
     checar_colunas(df)
     mascara = pd.DataFrame(False, index=df.index,
                            columns=list(dict.fromkeys([*DOMINIOS, *FAIXAS])))
@@ -110,7 +107,6 @@ def mascara_impossiveis(df):
 
 
 def resumo_impossiveis(df, mascara):
-    """Tabela com quantidade, percentual e exemplos por atributo."""
     linhas = []
     for col in mascara.columns:
         n = int(mascara[col].sum())
@@ -136,8 +132,6 @@ def checar_coerencia(df):
     return {regra: int(m.sum()) for regra, m in regras.items()}
 
 def remover_impossiveis(df):
-    """Remove as linhas com pelo menos um valor impossível.
-    Retorna (df_limpo, resumo)."""
     mascara = mascara_impossiveis(df)
     resumo = resumo_impossiveis(df, mascara)
     linhas_ruins = mascara.any(axis=1)

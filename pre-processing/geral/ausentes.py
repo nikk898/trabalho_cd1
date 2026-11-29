@@ -8,12 +8,10 @@ def load_data():
 
 df = load_data()
 
-# 1) NaN reais, por coluna
 nulos = df.isnull().sum()
 print(nulos[nulos > 0])            # vazio se não houver nenhum
 print("Total de NaN:", int(df.isnull().sum().sum()))
 
-# 2) Ausentes disfarçados (códigos de "em branco", "outra situação" e "desconhecido")
 codigos = {
     "Mother's occupation":   [99, 90],
     "Father's occupation":   [99, 90],
