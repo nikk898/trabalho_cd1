@@ -14,9 +14,9 @@ from sklearn.model_selection import StratifiedKFold, cross_val_score
 PASTA_SVM = Path(__file__).resolve().parents[1] / "pre-processing" / "svm"
 sys.path.insert(0, str(PASTA_SVM))
 
-from comum import carregar_treino_teste  # noqa: E402
-from desbalanceamento import criar_pipeline  # noqa: E402
-from tipagens import ORDEM_CLASSE  # noqa: E402
+from comum import carregar_treino_teste
+from desbalanceamento import criar_pipeline
+from tipagens import ORDEM_CLASSE
 
 ARQUIVO_HIPERPARAMETROS = PASTA_SVM / "melhores_hiperparametros.json"
 ARQUIVO_MODELO_FINAL = Path(__file__).resolve().parent / "modelo_final.joblib"
@@ -59,7 +59,7 @@ def avaliar_configuracao(nome, h, X_train, y_train, X_test, y_test):
     print(f"F1 macro no teste: {f1_teste:.4f}")
     print(f"Acurácia no teste: {acuracia_teste:.4f}")
 
-    
+
     precisao, recall, f1_classe, suporte = precision_recall_fscore_support(
         y_test, y_pred, labels=ORDEM_CLASSE
     )
@@ -75,7 +75,7 @@ def avaliar_configuracao(nome, h, X_train, y_train, X_test, y_test):
     print("\nMétricas por classe:")
     print(df_metricas.to_string(float_format=lambda x: f"{x:.4f}"))
 
-   
+
     matriz = pd.DataFrame(
         confusion_matrix(y_test, y_pred, labels=ORDEM_CLASSE),
         index=[f"Real {c}" for c in ORDEM_CLASSE],
@@ -85,7 +85,7 @@ def avaliar_configuracao(nome, h, X_train, y_train, X_test, y_test):
     print(matriz.to_string())
     print()
 
-    
+
     recalls_dict = dict(zip(ORDEM_CLASSE, recall))
     resumo = {
         "F1 macro (CV)": f1_cv_media,
@@ -140,3 +140,11 @@ if __name__ == "__main__":
     print(f"\nConfiguração escolhida (maior F1 macro na validação cruzada): {escolhida}")
     joblib.dump(modelo_escolhido, ARQUIVO_MODELO_FINAL)
     print(f"Modelo salvo em {ARQUIVO_MODELO_FINAL.name}")
+
+
+    pasta = Path(__file__).resolve().parent
+    df_comparacao.to_csv(pasta / "comparacao_configuracoes.csv", encoding="utf-8")
+    pd.DataFrame({"real": pd.Series(y_test).to_numpy(),
+                    "previsto": modelo_escolhido.predict(X_test)}
+                     ).to_csv(pasta / "predicoes_teste.csv", index=False,
+                              encoding="utf-8")
