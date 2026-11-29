@@ -10,7 +10,7 @@ from comum import CV, RANDOM_STATE, SCORING, carregar_treino_teste
 IDADE = "Age at enrollment"
 ASSIMETRICOS = [f"Curricular units {sem} sem ({tipo})"
                 for sem in ("1st", "2nd")
-                for tipo in ("credited", "evaluations", "without evaluations")]
+                for tipo in ("credited", "without evaluations")]
 NOTAS = [f"Curricular units {sem} sem (grade)" for sem in ("1st", "2nd")]
 INDICADORES_SEM_APROVACAO = [f"{n} sem aprovacao" for n in NOTAS]
 
