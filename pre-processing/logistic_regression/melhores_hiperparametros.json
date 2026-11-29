@@ -1,0 +1,8 @@
+{
+  "hiperparametros": {
+    "C": 0.1,
+    "l1_ratio": 0.5,
+    "solver": "saga"
+  },
+  "f1_macro_cv": 0.7161504732171912
+}

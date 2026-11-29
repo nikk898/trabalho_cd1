@@ -1,9 +1,3 @@
-"""
-No data.csv todos os atributos categóricos vêm codificados como inteiros
-(ex.: Course = 9119), mas esses números são só rótulos, sem ordem nem
-magnitude. Este passo declara o tipo correto de cada atributo para que
-nenhuma etapa posterior trate um código como quantidade.
-"""
 from pathlib import Path
 
 import pandas as pd
@@ -38,7 +32,6 @@ ORDEM_CLASSE = ["Dropout", "Enrolled", "Graduate"]
 
 
 def load_data():
-    # Ajuste o número de .parent conforme a pasta onde está o script.
     base = Path(__file__).resolve().parents[2]
     df = pd.read_csv(base / "dataset" / "data.csv", sep=";",
                      encoding="utf-8-sig")
@@ -47,7 +40,6 @@ def load_data():
 
 
 def checar_classificacao(df):
-    """Garante que todo atributo foi classificado exatamente uma vez."""
     grupos = (NOMINAIS + ORDINAIS + BINARIOS + NUMERICOS_DISCRETOS
               + NUMERICOS_CONTINUOS + [CLASSE])
     repetidos = sorted({c for c in grupos if grupos.count(c) > 1})
@@ -60,7 +52,6 @@ def checar_classificacao(df):
 
 
 def definir_tipos(df):
-    """Retorna uma cópia do DataFrame com os tipos corretos."""
     checar_classificacao(df)
     df = df.copy()
 

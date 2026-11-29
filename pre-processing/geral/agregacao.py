@@ -1,22 +1,9 @@
-"""
-Agregação de categorias na base
-"Predict Students' Dropout and Academic Success" (UCI, id 697).
-
-Vários atributos nominais têm muitos códigos, vários com poucos alunos.
-Aqui eles são reunidos em grupos maiores por uma regra FIXA (dicionários
-definidos a partir da documentação dos códigos). Como nada é calculado a
-partir dos dados, o passo pode ser aplicado antes da divisão treino/teste
-sem causar vazamento.
-
-Depende de tipos_atributos.py (mesma pasta).
-"""
 import pandas as pd
 
 from tipagens import definir_tipos, load_data
 
 
 def inverter(grupos):
-    """{"Grupo": [códigos]} -> {código: "Grupo"}, recusando códigos repetidos."""
     mapa = {}
     for grupo, codigos in grupos.items():
         for codigo in codigos:
@@ -28,8 +15,6 @@ def inverter(grupos):
 
 
 def aplicar_mapa(serie, mapa):
-    """Troca cada código pelo seu grupo. Para com erro se algum código
-    existente na base não estiver previsto no mapa."""
     codigos = serie.astype("int64")
     resultado = codigos.map(mapa)
     sem_grupo = sorted(codigos[resultado.isna()].unique())
